@@ -448,7 +448,81 @@
 
   <section id="projects">
     <h2>Projets sport</h2>
-    <p class="section-sub">Deux projets personnels et deux études de cas menées pendant mon cursus — de la donnée brute au résultat, avec le raisonnement méthodologique à chaque étape.</p>
+    <p class="section-sub">Trois projets personnels et deux études de cas menées pendant mon cursus — de la donnée brute au résultat, avec le raisonnement méthodologique à chaque étape.</p>
+
+    <!-- ============ PLATEFORME LIGUE 1 ============ -->
+    <div class="card">
+      <div class="project-header">
+        <h3>football-data-desk — une base Ligue 1 contrôlée pour le recrutement</h3>
+        <div class="tags">
+          <span class="tag">Data App</span>
+          <span class="tag">Recrutement</span>
+          <span class="tag">Data Quality</span>
+        </div>
+      </div>
+      <p class="flag-tag">Projet personnel · déc. 2026 · Ligue 1 2015-16 · données ouvertes StatsBomb · dépôt public</p>
+      <p class="lede">
+        <strong>Peut-on tirer d'une saison de données ouvertes des chiffres auxquels un recruteur peut se fier ?</strong>
+        En partie : les totaux tiennent, mais quatre classements de joueurs sur dix changent trop d'une moitié de saison à
+        l'autre. L'application les signale au lieu de les présenter comme des forces.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><div class="val">377 <span class="unit">matchs</span></div><div class="lbl">sur 380, les trois absents sont nommés</div></div>
+        <div class="metric"><div class="val">1,36 <span class="unit">million</span></div><div class="lbl">d'événements, du tir à la passe sous pression</div></div>
+        <div class="metric"><div class="val">20 <span class="unit">contrôles</span></div><div class="lbl">à chaque construction de la base</div></div>
+        <div class="metric"><div class="val">26 <span class="unit">sur 63</span></div><div class="lbl">classements jugés fragiles et marqués</div></div>
+      </div>
+
+      <figure class="shot">
+        <a href="assets/football/fiche_boufal.png" target="_blank" rel="noopener" title="Ouvrir la figure en taille réelle">
+          <img src="assets/football/fiche_boufal.png" width="1726" height="1134" loading="lazy" style="background:#fff;"
+            alt="Sofiane Boufal comparé aux milieux offensifs et ailiers de Ligue 1 2015-16 sur douze indicateurs : premier sur 71 en dribbles réussis, 65e pour les pertes">
+        </a>
+        <figcaption>Sofiane Boufal face aux joueurs de son poste : premier en dribbles réussis, mais 65e sur 71 pour les
+          pertes. Les points creux sont les classements fragiles. Données : StatsBomb Open Data. Cliquer pour agrandir.</figcaption>
+      </figure>
+
+      <div class="subhead">Ce que montre l'application</div>
+      <ul>
+        <li><strong>Joueurs</strong> : classements par poste, fiche individuelle, style de jeu, comparaison de deux joueurs.</li>
+        <li><strong>Équipes et matchs</strong> : carte des styles, et deux vues par match — ce qu'on savait la veille, puis
+          ce que le match a montré.</li>
+        <li><strong>Rapport de journée</strong> : classement, séries, résultats inattendus et joueurs marquants des 38 journées.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Comment je sais que c'est juste.</strong> Les buts recomptés dans les événements redonnent le score officiel
+        des 377 matchs. Si un contrôle échoue, l'ancienne base reste en place. Les classements, eux, sont mis à l'épreuve :
+        300 partages de la saison en deux moitiés au hasard, et un classement qui ne se répète pas est marqué fragile.
+      </div>
+
+      <details>
+        <summary>Probabilités de match et limites</summary>
+        <div class="inner">
+          <p><strong>Modèle de buts</strong> réglé sur les cinq saisons précédentes : log loss de 1,026 sur la saison, contre
+            1,084 pour des fréquences fixes et 1,016 pour les cotes. Il reste derrière le bookmaker, par un écart qu'une
+            seule saison ne suffit pas à prouver.</p>
+          <p><strong>Limites.</strong> La saison est ancienne : les données ouvertes imposent l'année, pas la méthode. Avec
+            une seule saison, rien ne montre qu'un rang se répéterait l'année suivante.</p>
+        </div>
+      </details>
+
+      <div class="tech-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Polars</span>
+        <span class="pill">DuckDB</span>
+        <span class="pill">Parquet</span>
+        <span class="pill">Streamlit</span>
+        <span class="pill">Altair</span>
+        <span class="pill">pytest</span>
+        <span class="pill">GitHub Actions</span>
+      </div>
+
+      <div class="links" style="margin-top:22px;">
+        <a class="btn primary" href="https://github.com/AlbanHtn/football-data-desk" target="_blank" rel="noopener">Code source & méthode →</a>
+      </div>
+    </div>
 
     <!-- ============ CYCLISME ============ -->
     <div class="card">
@@ -501,7 +575,7 @@
       </div>
     </div>
 
-    <!-- ============ PROJET 1 : FOOTBALL ============ -->
+    <!-- ============ PRÉDICTION DE RÉSULTATS ============ -->
     <div class="card">
       <div class="project-header">
         <h3>Prédiction de résultats et efficience du marché des paris</h3>
@@ -617,7 +691,7 @@
       </div>
     </div>
 
-    <!-- ============ PROJET 2 : CLERMONT FOOT ============ -->
+    <!-- ============ CLERMONT FOOT ============ -->
     <div class="card">
       <div class="project-header">
         <h3>Profilage de joueurs par style de jeu — Clermont Foot 63</h3>
