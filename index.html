@@ -265,7 +265,7 @@
     <div class="metrics">
       <div class="metric"><div class="val">9 <span class="unit">mois</span></div><div class="lbl">LFP Media, stage puis CDD</div></div>
       <div class="metric"><div class="val">2&#8239;953 <span class="unit">joueurs</span></div><div class="lbl">11 saisons, 474 variables dans la plateforme LFP</div></div>
-      <div class="metric"><div class="val">52&#8239;580 <span class="unit">matchs</span></div><div class="lbl">modèle de prédiction, 5 grands championnats</div></div>
+      <div class="metric"><div class="val">32&#8239;145 <span class="unit">matchs</span></div><div class="lbl">modèle de prédiction, 5 grands championnats</div></div>
       <div class="metric"><div class="val">1 <span class="unit">article</span></div><div class="lbl"><em>Frontiers in Digital Health</em>, 2026</div></div>
     </div>
 
@@ -515,15 +515,15 @@
       <p class="lede">
         <strong>Les données sportives publiques (Elo, forme, statistiques) suffisent-elles à prédire un match
         aussi bien que les cotes des bookmakers — sans utiliser ces cotes ?</strong> Une chaîne de modélisation
-        complète sur <strong>52 580 matchs</strong> des 5 grands championnats européens (2006–2025) pour répondre
-        à cette question sous l'angle de l'efficience de marché.
+        complète sur <strong>32 145 matchs</strong> des 5 grands championnats européens (2006–2025), dont 26 785 de
+        test, pour répondre à cette question sous l'angle de l'efficience de marché.
       </p>
 
       <div class="metrics">
-        <div class="metric"><div class="val">51,9&nbsp;%</div><div class="lbl">Accuracy XGBoost sans les cotes</div></div>
-        <div class="metric"><div class="val">96,7&nbsp;%</div><div class="lbl">de la performance du marché</div></div>
-        <div class="metric"><div class="val">1,7&nbsp;%</div><div class="lbl">ECE (calibration)</div></div>
-        <div class="metric"><div class="val">−5,8&nbsp;%</div><div class="lbl">ROI, proche de la marge du bookmaker</div></div>
+        <div class="metric"><div class="val">52,5&nbsp;%</div><div class="lbl">de bons résultats sans les cotes (régression logistique, Random Forest)</div></div>
+        <div class="metric"><div class="val">53,6&nbsp;%</div><div class="lbl">pour le favori des bookmakers</div></div>
+        <div class="metric"><div class="val">45,0&nbsp;%</div><div class="lbl">en annonçant toujours la victoire à domicile</div></div>
+        <div class="metric"><div class="val">−5,8&nbsp;%</div><div class="lbl">ROI simulé (XGBoost) : aucun pari rentable</div></div>
       </div>
 
       <div class="subhead">Ingénierie des données — le vrai défi</div>
@@ -532,21 +532,21 @@
         (<strong>228 377 matchs</strong>) et les classements Elo de ClubElo.com (<strong>242 591 snapshots</strong>).
         Les noms de clubs divergent (« Man Utd » vs « Manchester United ») : une jointure stricte aurait rejeté
         plus de 40 % des lignes, en excluant surtout les outsiders — un biais de sélection majeur. J'ai mis en place
-        un pipeline de <strong>fuzzy matching</strong> (distance de Levenshtein, seuil de similarité à 85 %, complété
+        un pipeline de <strong>fuzzy matching</strong> (rapidfuzz, seuil de similarité à 85 %, complété
         par un dictionnaire de correspondances corrigé à la main), portant la complétude des indicateurs Elo de
-        <strong>&lt; 60 % à 90,6 %</strong>, et à 100 % sur le périmètre final.
+        <strong>59,5 % à 90,6 %</strong> sur 30 championnats ; sur les cinq grands, il ne manque que 2 matchs sur 43 149.
       </p>
       <p>
-        Un audit de complétude (data profiling) a ensuite guidé un <strong>entonnoir de sélection</strong> : plutôt
-        que de garder le volume maximal (165 619 matchs, 82 % de complétude, trop bruités), j'ai retenu le sous-ensemble
-        Big 5 / 2006–2025 (<strong>52 580 matchs, 97,3 % de complétude</strong>) — un choix assumé de la qualité du
-        signal sur la quantité, la coupure 2006 étant justifiée par un point d'inflexion dans la disponibilité des
-        statistiques de jeu.
+        Un audit de complétude (data profiling) a ensuite guidé un <strong>entonnoir de sélection</strong> : des
+        165 619 matchs réunis, j'ai gardé les cinq grands championnats depuis 2006 (34 454 matchs), puis ceux dont les
+        cotes et les moyennes sur cinq matchs sont complètes (<strong>32 145 matchs</strong>) — un choix assumé de la
+        qualité du signal sur la quantité, la coupure 2006 étant justifiée par un point d'inflexion dans la
+        disponibilité des statistiques de jeu.
       </p>
 
       <div class="subhead">Feature engineering & protocole anti-fuite</div>
       <ul>
-        <li>Une trentaine de variables organisées en trois axes : <strong>force intrinsèque</strong> (EloDiff — la
+        <li>36 variables sportives organisées en trois axes : <strong>force intrinsèque</strong> (EloDiff — la
           variable maîtresse, corrélée à <strong>0,889</strong> à la probabilité implicite du marché), <strong>forme
           récente</strong> et <strong>qualité de jeu</strong> (tirs, corners, différentiel de cartons).</li>
         <li>Fenêtres glissantes de profondeur <strong>k = 5</strong>, décalées d'un match (<code>shift(1)</code>) pour
@@ -568,8 +568,8 @@
       <div class="fig-grid">
         <figure>
           <img src="assets/football/calibration_curve.png" width="691" height="702" loading="lazy" alt="Courbe de calibration du modèle XGBoost, ECE = 1,7 %">
-          <figcaption><strong>Calibration (ECE 1,7 %).</strong> Quand le modèle annonce 60 % de victoire, l'événement
-            se produit ≈ 60 % du temps — condition nécessaire à un calcul d'espérance de gain fiable.</figcaption>
+          <figcaption><strong>Calibration du XGBoost (ECE 1,7 %, victoire à domicile).</strong> Quand il annonce 54 %,
+            l'événement se produit 54 % du temps ; aux extrêmes, il est un peu trop sûr de lui.</figcaption>
         </figure>
         <figure>
           <img src="assets/football/shap_summary.png" width="788" height="740" loading="lazy" alt="Graphique SHAP des variables du XGBoost">
@@ -579,12 +579,12 @@
       </div>
 
       <div class="callout">
-        <strong>Le résultat.</strong> Le modèle XGBoost sans les cotes atteint 51,9&nbsp;% d'accuracy, soit
-        <strong>96,7&nbsp;%</strong> de la performance du marché (53,63&nbsp;%), avec une calibration fine (ECE 1,7&nbsp;%). La
-        simulation de paris donne un <strong>ROI de −5,79&nbsp;%</strong>, proche de la marge du bookmaker (~5,5&nbsp;%), et
-        les courbes d'apprentissage plafonnent avec ces variables. L'historique public suffit à retrouver l'essentiel de
-        l'information contenue dans les cotes, pas à en tirer un avantage : un résultat cohérent avec l'hypothèse
-        d'efficience des marchés. L'écart restant tient à ce que l'historique ne contient pas : compositions, blessures, xG.
+        <strong>Le résultat.</strong> Sans les cotes, la régression logistique et la Random Forest trouvent
+        <strong>52,5&nbsp;%</strong> des résultats, contre 53,6&nbsp;% pour le favori des bookmakers : elles font 86&nbsp;% du
+        chemin entre « toujours domicile » (45,0&nbsp;%) et le marché. XGBoost, le plus complexe, est le moins précis
+        (51,9&nbsp;%). Aucun ne dégage de paris rentables : la simulation perd <strong>5,8&nbsp;% à 7,1&nbsp;%</strong> des mises,
+        plus que de miser sur chaque favori (3,0&nbsp;%). C'est compatible avec un marché efficient, sans le prouver.
+        L'historique ne contient ni les compositions, ni les blessures, ni les xG.
       </div>
 
       <details>
