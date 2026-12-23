@@ -265,7 +265,7 @@
     <div class="metrics">
       <div class="metric"><div class="val">9 <span class="unit">mois</span></div><div class="lbl">LFP Media, stage puis CDD</div></div>
       <div class="metric"><div class="val">2&#8239;953 <span class="unit">joueurs</span></div><div class="lbl">11 saisons, 474 variables dans la plateforme LFP</div></div>
-      <div class="metric"><div class="val">52&#8239;580 <span class="unit">matchs</span></div><div class="lbl">modèle de prédiction, 5 grands championnats</div></div>
+      <div class="metric"><div class="val">32&#8239;145 <span class="unit">matchs</span></div><div class="lbl">modèle de prédiction, 5 grands championnats</div></div>
       <div class="metric"><div class="val">1 <span class="unit">article</span></div><div class="lbl"><em>Frontiers in Digital Health</em>, 2026</div></div>
     </div>
 
@@ -448,7 +448,81 @@
 
   <section id="projects">
     <h2>Projets sport</h2>
-    <p class="section-sub">Deux projets personnels et deux études de cas menées pendant mon cursus — de la donnée brute au résultat, avec le raisonnement méthodologique à chaque étape.</p>
+    <p class="section-sub">Trois projets personnels et deux études de cas menées pendant mon cursus — de la donnée brute au résultat, avec le raisonnement méthodologique à chaque étape.</p>
+
+    <!-- ============ PLATEFORME LIGUE 1 ============ -->
+    <div class="card">
+      <div class="project-header">
+        <h3>football-data-desk — une base Ligue 1 contrôlée pour le recrutement</h3>
+        <div class="tags">
+          <span class="tag">Data App</span>
+          <span class="tag">Recrutement</span>
+          <span class="tag">Data Quality</span>
+        </div>
+      </div>
+      <p class="flag-tag">Projet personnel · déc. 2026 · Ligue 1 2015-16 · données ouvertes StatsBomb · dépôt public</p>
+      <p class="lede">
+        <strong>Peut-on tirer d'une saison de données ouvertes des chiffres auxquels un recruteur peut se fier ?</strong>
+        En partie : les totaux tiennent, mais quatre classements de joueurs sur dix changent trop d'une moitié de saison à
+        l'autre. L'application les signale au lieu de les présenter comme des forces.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><div class="val">377 <span class="unit">matchs</span></div><div class="lbl">sur 380, les trois absents sont nommés</div></div>
+        <div class="metric"><div class="val">1,36 <span class="unit">million</span></div><div class="lbl">d'événements, du tir à la passe sous pression</div></div>
+        <div class="metric"><div class="val">20 <span class="unit">contrôles</span></div><div class="lbl">à chaque construction de la base</div></div>
+        <div class="metric"><div class="val">26 <span class="unit">sur 63</span></div><div class="lbl">classements jugés fragiles et marqués</div></div>
+      </div>
+
+      <figure class="shot">
+        <a href="assets/football/fiche_boufal.png" target="_blank" rel="noopener" title="Ouvrir la figure en taille réelle">
+          <img src="assets/football/fiche_boufal.png" width="1726" height="1134" loading="lazy" style="background:#fff;"
+            alt="Sofiane Boufal comparé aux milieux offensifs et ailiers de Ligue 1 2015-16 sur douze indicateurs : premier sur 71 en dribbles réussis, 65e pour les pertes">
+        </a>
+        <figcaption>Sofiane Boufal face aux joueurs de son poste : premier en dribbles réussis, mais 65e sur 71 pour les
+          pertes. Les points creux sont les classements fragiles. Données : StatsBomb Open Data. Cliquer pour agrandir.</figcaption>
+      </figure>
+
+      <div class="subhead">Ce que montre l'application</div>
+      <ul>
+        <li><strong>Joueurs</strong> : classements par poste, fiche individuelle, style de jeu, comparaison de deux joueurs.</li>
+        <li><strong>Équipes et matchs</strong> : carte des styles, et deux vues par match — ce qu'on savait la veille, puis
+          ce que le match a montré.</li>
+        <li><strong>Rapport de journée</strong> : classement, séries, résultats inattendus et joueurs marquants des 38 journées.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Comment je sais que c'est juste.</strong> Les buts recomptés dans les événements redonnent le score officiel
+        des 377 matchs. Si un contrôle échoue, l'ancienne base reste en place. Les classements, eux, sont mis à l'épreuve :
+        300 partages de la saison en deux moitiés au hasard, et un classement qui ne se répète pas est marqué fragile.
+      </div>
+
+      <details>
+        <summary>Probabilités de match et limites</summary>
+        <div class="inner">
+          <p><strong>Modèle de buts</strong> réglé sur les cinq saisons précédentes : log loss de 1,026 sur la saison, contre
+            1,084 pour des fréquences fixes et 1,016 pour les cotes. Il reste derrière le bookmaker, par un écart qu'une
+            seule saison ne suffit pas à prouver.</p>
+          <p><strong>Limites.</strong> La saison est ancienne : les données ouvertes imposent l'année, pas la méthode. Avec
+            une seule saison, rien ne montre qu'un rang se répéterait l'année suivante.</p>
+        </div>
+      </details>
+
+      <div class="tech-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Polars</span>
+        <span class="pill">DuckDB</span>
+        <span class="pill">Parquet</span>
+        <span class="pill">Streamlit</span>
+        <span class="pill">Altair</span>
+        <span class="pill">pytest</span>
+        <span class="pill">GitHub Actions</span>
+      </div>
+
+      <div class="links" style="margin-top:22px;">
+        <a class="btn primary" href="https://github.com/AlbanHtn/football-data-desk" target="_blank" rel="noopener">Code source & méthode →</a>
+      </div>
+    </div>
 
     <!-- ============ CYCLISME ============ -->
     <div class="card">
@@ -501,7 +575,7 @@
       </div>
     </div>
 
-    <!-- ============ PROJET 1 : FOOTBALL ============ -->
+    <!-- ============ PRÉDICTION DE RÉSULTATS ============ -->
     <div class="card">
       <div class="project-header">
         <h3>Prédiction de résultats et efficience du marché des paris</h3>
@@ -515,15 +589,15 @@
       <p class="lede">
         <strong>Les données sportives publiques (Elo, forme, statistiques) suffisent-elles à prédire un match
         aussi bien que les cotes des bookmakers — sans utiliser ces cotes ?</strong> Une chaîne de modélisation
-        complète sur <strong>52 580 matchs</strong> des 5 grands championnats européens (2006–2025) pour répondre
-        à cette question sous l'angle de l'efficience de marché.
+        complète sur <strong>32 145 matchs</strong> des 5 grands championnats européens (2006–2025), dont 26 785 de
+        test, pour répondre à cette question sous l'angle de l'efficience de marché.
       </p>
 
       <div class="metrics">
-        <div class="metric"><div class="val">51,9&nbsp;%</div><div class="lbl">Accuracy XGBoost sans les cotes</div></div>
-        <div class="metric"><div class="val">96,7&nbsp;%</div><div class="lbl">de la performance du marché</div></div>
-        <div class="metric"><div class="val">1,7&nbsp;%</div><div class="lbl">ECE (calibration)</div></div>
-        <div class="metric"><div class="val">−5,8&nbsp;%</div><div class="lbl">ROI, proche de la marge du bookmaker</div></div>
+        <div class="metric"><div class="val">52,5&nbsp;%</div><div class="lbl">de bons résultats sans les cotes (régression logistique, Random Forest)</div></div>
+        <div class="metric"><div class="val">53,6&nbsp;%</div><div class="lbl">pour le favori des bookmakers</div></div>
+        <div class="metric"><div class="val">45,0&nbsp;%</div><div class="lbl">en annonçant toujours la victoire à domicile</div></div>
+        <div class="metric"><div class="val">−5,8&nbsp;%</div><div class="lbl">ROI simulé (XGBoost) : aucun pari rentable</div></div>
       </div>
 
       <div class="subhead">Ingénierie des données — le vrai défi</div>
@@ -532,21 +606,21 @@
         (<strong>228 377 matchs</strong>) et les classements Elo de ClubElo.com (<strong>242 591 snapshots</strong>).
         Les noms de clubs divergent (« Man Utd » vs « Manchester United ») : une jointure stricte aurait rejeté
         plus de 40 % des lignes, en excluant surtout les outsiders — un biais de sélection majeur. J'ai mis en place
-        un pipeline de <strong>fuzzy matching</strong> (distance de Levenshtein, seuil de similarité à 85 %, complété
+        un pipeline de <strong>fuzzy matching</strong> (rapidfuzz, seuil de similarité à 85 %, complété
         par un dictionnaire de correspondances corrigé à la main), portant la complétude des indicateurs Elo de
-        <strong>&lt; 60 % à 90,6 %</strong>, et à 100 % sur le périmètre final.
+        <strong>59,5 % à 90,6 %</strong> sur 30 championnats ; sur les cinq grands, il ne manque que 2 matchs sur 43 149.
       </p>
       <p>
-        Un audit de complétude (data profiling) a ensuite guidé un <strong>entonnoir de sélection</strong> : plutôt
-        que de garder le volume maximal (165 619 matchs, 82 % de complétude, trop bruités), j'ai retenu le sous-ensemble
-        Big 5 / 2006–2025 (<strong>52 580 matchs, 97,3 % de complétude</strong>) — un choix assumé de la qualité du
-        signal sur la quantité, la coupure 2006 étant justifiée par un point d'inflexion dans la disponibilité des
-        statistiques de jeu.
+        Un audit de complétude (data profiling) a ensuite guidé un <strong>entonnoir de sélection</strong> : des
+        165 619 matchs réunis, j'ai gardé les cinq grands championnats depuis 2006 (34 454 matchs), puis ceux dont les
+        cotes et les moyennes sur cinq matchs sont complètes (<strong>32 145 matchs</strong>) — un choix assumé de la
+        qualité du signal sur la quantité, la coupure 2006 étant justifiée par un point d'inflexion dans la
+        disponibilité des statistiques de jeu.
       </p>
 
       <div class="subhead">Feature engineering & protocole anti-fuite</div>
       <ul>
-        <li>Une trentaine de variables organisées en trois axes : <strong>force intrinsèque</strong> (EloDiff — la
+        <li>36 variables sportives organisées en trois axes : <strong>force intrinsèque</strong> (EloDiff — la
           variable maîtresse, corrélée à <strong>0,889</strong> à la probabilité implicite du marché), <strong>forme
           récente</strong> et <strong>qualité de jeu</strong> (tirs, corners, différentiel de cartons).</li>
         <li>Fenêtres glissantes de profondeur <strong>k = 5</strong>, décalées d'un match (<code>shift(1)</code>) pour
@@ -568,8 +642,8 @@
       <div class="fig-grid">
         <figure>
           <img src="assets/football/calibration_curve.png" width="691" height="702" loading="lazy" alt="Courbe de calibration du modèle XGBoost, ECE = 1,7 %">
-          <figcaption><strong>Calibration (ECE 1,7 %).</strong> Quand le modèle annonce 60 % de victoire, l'événement
-            se produit ≈ 60 % du temps — condition nécessaire à un calcul d'espérance de gain fiable.</figcaption>
+          <figcaption><strong>Calibration du XGBoost (ECE 1,7 %, victoire à domicile).</strong> Quand il annonce 54 %,
+            l'événement se produit 54 % du temps ; aux extrêmes, il est un peu trop sûr de lui.</figcaption>
         </figure>
         <figure>
           <img src="assets/football/shap_summary.png" width="788" height="740" loading="lazy" alt="Graphique SHAP des variables du XGBoost">
@@ -579,12 +653,12 @@
       </div>
 
       <div class="callout">
-        <strong>Le résultat.</strong> Le modèle XGBoost sans les cotes atteint 51,9&nbsp;% d'accuracy, soit
-        <strong>96,7&nbsp;%</strong> de la performance du marché (53,63&nbsp;%), avec une calibration fine (ECE 1,7&nbsp;%). La
-        simulation de paris donne un <strong>ROI de −5,79&nbsp;%</strong>, proche de la marge du bookmaker (~5,5&nbsp;%), et
-        les courbes d'apprentissage plafonnent avec ces variables. L'historique public suffit à retrouver l'essentiel de
-        l'information contenue dans les cotes, pas à en tirer un avantage : un résultat cohérent avec l'hypothèse
-        d'efficience des marchés. L'écart restant tient à ce que l'historique ne contient pas : compositions, blessures, xG.
+        <strong>Le résultat.</strong> Sans les cotes, la régression logistique et la Random Forest trouvent
+        <strong>52,5&nbsp;%</strong> des résultats, contre 53,6&nbsp;% pour le favori des bookmakers : elles font 86&nbsp;% du
+        chemin entre « toujours domicile » (45,0&nbsp;%) et le marché. XGBoost, le plus complexe, est le moins précis
+        (51,9&nbsp;%). Aucun ne dégage de paris rentables : la simulation perd <strong>5,8&nbsp;% à 7,1&nbsp;%</strong> des mises,
+        plus que de miser sur chaque favori (3,0&nbsp;%). C'est compatible avec un marché efficient, sans le prouver.
+        L'historique ne contient ni les compositions, ni les blessures, ni les xG.
       </div>
 
       <details>
@@ -617,7 +691,7 @@
       </div>
     </div>
 
-    <!-- ============ PROJET 2 : CLERMONT FOOT ============ -->
+    <!-- ============ CLERMONT FOOT ============ -->
     <div class="card">
       <div class="project-header">
         <h3>Profilage de joueurs par style de jeu — Clermont Foot 63</h3>
