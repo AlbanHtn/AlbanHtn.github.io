@@ -448,7 +448,7 @@
 
   <section id="projects">
     <h2>Projets sport</h2>
-    <p class="section-sub">Trois projets personnels et deux études de cas menées pendant mon cursus — de la donnée brute au résultat, avec le raisonnement méthodologique à chaque étape.</p>
+    <p class="section-sub">Quatre projets personnels et deux études de cas menées pendant mon cursus — de la donnée brute au résultat, avec le raisonnement méthodologique à chaque étape.</p>
 
     <!-- ============ PLATEFORME LIGUE 1 ============ -->
     <div class="card">
@@ -572,6 +572,64 @@
         <a class="btn primary" href="https://cycling-terrain-ratings.streamlit.app/" target="_blank" rel="noopener">Jouer</a>
         <a class="btn" href="https://cycling-terrain-ratings.streamlit.app/course" target="_blank" rel="noopener">Voir l'analyse</a>
         <a class="btn" href="https://github.com/AlbanHtn/cycling-terrain-ratings" target="_blank" rel="noopener">Code source</a>
+      </div>
+    </div>
+
+    <!-- ============ CONTRE-PIED ============ -->
+    <div class="card">
+      <div class="project-header">
+        <h3>Contre-pied — tirer et arrêter des penaltys à partir de vrais tirs au but</h3>
+        <div class="tags">
+          <span class="tag">Football</span>
+          <span class="tag">Probabilités</span>
+          <span class="tag">Jeu</span>
+        </div>
+      </div>
+      <p class="flag-tag">Projet personnel · déc. 2026 · dépôt public · jeu en ligne</p>
+      <p class="lede">
+        <strong>Existe-t-il un meilleur endroit où tirer un penalty ?</strong>
+        Une meilleure hauteur, oui&nbsp;; un meilleur côté, non. Le jeu fait vivre une séance complète, tireur puis gardien,
+        contre un adversaire qui retient les choix du joueur.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><div class="val">546 <span class="unit">tirs au but</span></div><div class="lbl">réels : Coupe du monde, Euro et Ligue des champions, de 1976 à 2016</div></div>
+        <div class="metric"><div class="val">73,1&nbsp;%</div><div class="lbl">de buts selon le modèle, contre 73,6&nbsp;% dans les vrais tirs</div></div>
+        <div class="metric"><div class="val">81&nbsp;%</div><div class="lbl">de buts en restant imprévisible, contre 76&nbsp;% en visant toujours à gauche (simulation, à hauteur d'épaule)</div></div>
+      </div>
+
+      <figure class="shot">
+        <a href="assets/football/contre_pied.png" target="_blank" rel="noopener" title="Ouvrir la figure en taille réelle">
+          <img src="assets/football/contre_pied.png" width="1560" height="914" loading="lazy"
+            alt="Trois écrans du jeu : une zone visée à hauteur d'épaule avec ses chances de but, un arrêt du joueur, puis le bilan d'une séance gagnée 4 à 3">
+        </a>
+        <figcaption>Viser, arrêter, comprendre : chaque tir est suivi de ses chances de but et de ce qu'ont donné les vrais
+          tirs. Cliquer pour agrandir.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <strong>Ce que les données apportent.</strong> Sous la barre, le gardien arrête peu, mais un tir sur trois visé dans
+        un angle manque le cadre. À hauteur d'épaule, c'est un sur dix, et c'est la hauteur qui rapporte le plus en moyenne.
+        Dans les vraies séances, la moitié des tirs partent pourtant au ras du sol.
+      </div>
+
+      <div class="callout">
+        <strong>Où ça casse.</strong> La dispersion des tirs a été mesurée sur 16 joueurs amateurs&nbsp;: si les
+        professionnels sont plus précis, viser haut vaut mieux que ne le dit le jeu. L'effet du plongeon n'est connu que par
+        côté, pas par hauteur. L'adversaire qui apprend est inventé.
+      </div>
+
+      <div class="tech-pills">
+        <span class="pill">JavaScript</span>
+        <span class="pill">SVG</span>
+        <span class="pill">node:test</span>
+        <span class="pill">GitHub Actions</span>
+      </div>
+
+      <div class="links" style="margin-top:22px;">
+        <a class="btn primary" href="https://albanhtn.github.io/penalty-game/" target="_blank" rel="noopener">Jouer</a>
+        <a class="btn" href="https://albanhtn.github.io/penalty-game/chiffres.html" target="_blank" rel="noopener">Voir l'analyse</a>
+        <a class="btn" href="https://github.com/AlbanHtn/penalty-game" target="_blank" rel="noopener">Code source</a>
       </div>
     </div>
 
