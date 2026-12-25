@@ -64,12 +64,9 @@
     background: var(--accent); color: #fff; border: 1px solid var(--accent); font-weight: 600; }
   .btn-cv:hover { text-decoration: none; opacity: 0.9; }
 
-  .hero { padding: 64px 0 52px; }
-  .hero .metrics { margin: 30px 0 32px; max-width: 780px; }
-  .hero .metric .val { font-size: 1.45rem; }
+  .hero { padding: 56px 0 44px; }
   .metric .val { white-space: nowrap; }
   .metric .val .unit { font-size: 0.68em; font-weight: 600; }
-  .hero .metric .lbl { font-size: 0.78rem; line-height: 1.4; }
   .hero .kicker {
     display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em;
     text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
@@ -200,6 +197,31 @@
   .shot { margin: 18px 0 6px; }
   .shot img { background: #131311; }
 
+  .hero .links { margin-top: 24px; }
+
+  /* Une ligne par sport : le jeu à gauche, l'analyse à droite */
+  .sport > h3 { margin: 0 0 16px; font-size: 1.3rem; }
+  .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; margin-bottom: 20px; }
+  .play, .read { display: flex; flex-direction: column; align-items: flex-start; }
+  .duo h4 { margin: 0 0 6px; font-size: 1.05rem; }
+  .duo p { font-size: 0.94rem; }
+  .duo .btn { margin-top: 4px; }
+  .read .shot { width: 100%; margin: 0 0 16px; }
+  .read dl { margin: 6px 0 18px; font-size: 0.94rem; }
+  .read dt { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+  .read dd { margin: 2px 0 14px; }
+  .clip { position: relative; width: 100%; margin-bottom: 14px; }
+  .clip video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; background: var(--bg-alt); }
+  .clip button { position: absolute; right: 10px; bottom: 10px; padding: 7px 12px; border: 0; border-radius: 7px;
+    background: rgb(13 17 23 / .82); color: #fff; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .wake { margin: 8px 0 0 !important; font-size: 0.84rem !important; color: var(--text-dim); }
+  .full { margin: 10px 0 0; }
+  .full-inner { padding-bottom: 6px; }
+  .full .code { margin: 14px 0 0; }
+  .full .metric, .full figure, .full details { background: var(--card); }
+  .group { margin: 36px 0 8px; font-size: 1.2rem; }
+  @media (max-width: 640px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
+
   /* À propos et contact */
   .about { font-size: 1rem; margin: 0 0 22px; }
   .contact-line { color: var(--text-dim); max-width: 680px; margin: 0 0 22px; }
@@ -228,7 +250,7 @@
     .wrap { padding-left: 16px; padding-right: 16px; }
     .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .metric { padding: 12px 12px; }
-    .metric .val, .hero .metric .val { white-space: normal; font-size: 1.2rem; }
+    .metric .val { white-space: normal; font-size: 1.2rem; }
   }
 </style>
 </head>
@@ -238,8 +260,9 @@
   <div class="wrap">
     <a class="brand" href="#top">Alban Haton</a>
     <nav aria-label="Navigation principale">
+      <a href="#projects">Projets sport</a>
       <a href="#experience">Expérience</a>
-      <a href="#projects">Projets</a>
+      <a href="#autres">Autres projets</a>
       <a href="#competences">Compétences</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -253,21 +276,9 @@
     <span class="kicker">Disponible immédiatement · CDI Sport, Betting, Tech</span>
     <h1>Ingénieur Data, spécialisé en Sports Analytics.</h1>
     <p class="lead">
-      Ingénieur diplômé de Polytech Clermont (Mathématiques appliquées, 2026). Pendant neuf mois au Pôle Data
-      de la <strong>LFP Media</strong>, j'ai conçu une plateforme de statistiques, des rapports automatisés et des
-      analyses pour ceux qui font vivre la Ligue 1 à l'antenne. Avant cela, un stage de recherche à
-      l'<strong>Université de Malmö</strong> m'a conduit à co-signer un article dans <em>Frontiers in Digital Health</em>.
+      Diplômé de Polytech Clermont en 2026. Neuf mois au Pôle Data de la <strong>LFP Media</strong>, puis des projets que
+      l'on peut essayer. Avant cela, une recherche publiée avec l'<strong>Université de Malmö</strong>.
     </p>
-    <p class="lead">
-      Ce que j'aime : partir de la donnée brute et aller jusqu'à l'outil ou l'analyse qu'une équipe utilise vraiment.
-    </p>
-
-    <div class="metrics">
-      <div class="metric"><div class="val">9 <span class="unit">mois</span></div><div class="lbl">LFP Media, stage puis CDD</div></div>
-      <div class="metric"><div class="val">2&#8239;953 <span class="unit">joueurs</span></div><div class="lbl">11 saisons, 474 variables dans la plateforme LFP</div></div>
-      <div class="metric"><div class="val">32&#8239;145 <span class="unit">matchs</span></div><div class="lbl">modèle de prédiction, 5 grands championnats</div></div>
-      <div class="metric"><div class="val">1 <span class="unit">article</span></div><div class="lbl"><em>Frontiers in Digital Health</em>, 2026</div></div>
-    </div>
 
     <div class="links">
       <a class="btn primary" href="assets/CV_Alban_Haton.pdf" download="CV_Alban_Haton.pdf">Télécharger le CV</a>
@@ -275,6 +286,232 @@
       <a class="btn" href="https://github.com/AlbanHtn" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="mailto:alban.haton@gmail.com">Me contacter</a>
     </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projets sport</h2>
+    <p class="section-sub">Pour chaque sport, un jeu à essayer et une analyse à lire, avec sa limite écrite à côté du résultat.</p>
+
+    <!-- ============ CYCLISME ============ -->
+    <article class="card sport" aria-labelledby="cyclisme">
+      <h3 id="cyclisme">Cyclisme</h3>
+      <div class="duo">
+        <div class="play">
+          <div class="clip">
+            <video muted loop playsinline preload="none" width="720" height="720" poster="assets/apercus/dernier-kilometre.jpg"
+              aria-label="Aperçu du jeu : un sprint simulé à Toulouse, vu de côté, avec le classement qui change jusqu'à la ligne">
+              <source src="assets/apercus/dernier-kilometre.mp4" type="video/mp4">
+            </video>
+          </div>
+          <h4>Le Dernier Kilomètre</h4>
+          <p>Choisis un coureur, vis un final simulé, puis compare-le à la vraie course.</p>
+          <a class="btn primary" href="https://cycling-terrain-ratings.streamlit.app/" target="_blank" rel="noopener" aria-label="Jouer à Le Dernier Kilomètre">Jouer</a>
+          <p class="wake">Si l'application dort, un clic la réveille.</p>
+        </div>
+        <div class="read">
+          <h4>Prévoir une étape selon le terrain</h4>
+          <p>Un modèle donne à chaque coureur un niveau par type de terrain, puis ses chances avant le départ.</p>
+          <dl>
+            <dt>Résultat</dt>
+            <dd>Il se trompe moins sur le vainqueur que les points marqués sur 12 mois : une erreur de <strong>3,50 contre 3,88</strong> (log loss, plus bas vaut mieux).</dd>
+            <dt>Limite</dt>
+            <dd>Une seule saison de test, et des favoris surestimés.</dd>
+          </dl>
+          <a class="btn" href="https://cycling-terrain-ratings.streamlit.app/course" target="_blank" rel="noopener" aria-label="Lire l'analyse : Prévoir une étape selon le terrain">Lire l'analyse</a>
+        </div>
+      </div>
+
+      <details class="full">
+        <summary>Le détail du projet</summary>
+        <div class="full-inner">
+      <p class="flag-tag">Projet personnel · déc. 2026 · dépôt public · application en ligne</p>
+      <p class="lede">
+        <strong>Avant le départ d'une étape, quelles sont les chances de chaque coureur, compte tenu du terrain ?</strong>
+        Un modèle de Plackett-Luce donne à chaque coureur un niveau par type de terrain. Un jeu permet de l'essayer&nbsp;:
+        choisir un coureur, vivre un final simulé, puis le comparer à la vraie course.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><div class="val">366 <span class="unit">étapes</span></div><div class="lbl">à jouer : Tour, Giro et Vuelta, 2013 à 2020</div></div>
+        <div class="metric"><div class="val">184 <span class="unit">étapes</span></div><div class="lbl">de test, saison 2021, évaluée une seule fois</div></div>
+        <div class="metric"><div class="val">3,0&nbsp;%</div><div class="lbl">de chances données au futur vainqueur, contre 2,1&nbsp;% avec le classement aux points (moyennes géométriques)</div></div>
+      </div>
+
+      <div class="callout">
+        <strong>Ce que le modèle apporte.</strong> Il prévoit mieux les étapes que les points marqués sur 12 mois :
+        la log loss du vainqueur passe de 3,88 à 3,50 (écart de −0,38, intervalle à 95&nbsp;% de −0,55 à −0,20).
+        L'essentiel du gain est déjà dans un modèle plus simple, un Elo par terrain.
+      </div>
+
+      <div class="callout">
+        <strong>Où ça casse.</strong> Pas de gain sur les étapes vallonnées. Les favoris sont surestimés : quand le modèle
+        leur donne au moins 70&nbsp;% de chances de finir dans les dix premiers, 81&nbsp;% en moyenne, ils y arrivent dans
+        74&nbsp;% des cas. Une seule saison de test, et les courses d'un jour ne sont pas évaluées.
+      </div>
+
+      <div class="tech-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Polars</span>
+        <span class="pill">Streamlit</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">pytest</span>
+        <span class="pill">GitHub Actions</span>
+      </div>
+
+      <p class="code"><a href="https://github.com/AlbanHtn/cycling-terrain-ratings" target="_blank" rel="noopener">Code source sur GitHub</a></p>
+        </div>
+      </details>
+    </article>
+
+    <!-- ============ FOOTBALL ============ -->
+    <article class="card sport" aria-labelledby="football">
+      <h3 id="football">Football</h3>
+      <div class="duo">
+        <div class="play">
+          <div class="clip">
+            <video muted loop playsinline preload="none" width="720" height="720" poster="assets/apercus/contre-pied.jpg"
+              aria-label="Aperçu du jeu : un penalty marqué sous la barre, puis un tir arrêté par le joueur devenu gardien">
+              <source src="assets/apercus/contre-pied.mp4" type="video/mp4">
+            </video>
+          </div>
+          <h4>Contre-pied</h4>
+          <p>Tire et arrête des penaltys contre un adversaire qui retient tes choix. Bâti sur 546 vrais tirs au but.</p>
+          <a class="btn primary" href="https://albanhtn.github.io/penalty-game/" target="_blank" rel="noopener" aria-label="Jouer à Contre-pied">Jouer</a>
+        </div>
+        <div class="read">
+          <h4>football-data-desk</h4>
+          <p>Peut-on tirer d'une saison de données ouvertes des chiffres auxquels un recruteur peut se fier ?</p>
+          <dl>
+            <dt>Résultat</dt>
+            <dd>En partie. La base contient <strong>377 matchs sur 380</strong>, et <strong>26 classements de joueurs sur 63</strong> sont signalés comme fragiles.</dd>
+            <dt>Limite</dt>
+            <dd>Une seule saison, 2015-16.</dd>
+          </dl>
+          <figure class="shot">
+            <a href="assets/football/fiche_boufal.png" target="_blank" rel="noopener" title="Ouvrir la figure en taille réelle">
+              <img src="assets/football/fiche_boufal.png" width="1726" height="1134" loading="lazy" style="background:#fff;"
+                alt="Sofiane Boufal comparé aux milieux offensifs et ailiers de Ligue 1 2015-16 sur douze indicateurs : premier sur 71 en dribbles réussis, 65e pour les pertes">
+            </a>
+            <figcaption>Sofiane Boufal face aux joueurs de son poste : premier en dribbles réussis, mais 65e sur 71 pour les
+              pertes. Les points creux sont les classements fragiles. Données : StatsBomb Open Data. Cliquer pour agrandir.</figcaption>
+          </figure>
+          <a class="btn" href="https://github.com/AlbanHtn/football-data-desk" target="_blank" rel="noopener" aria-label="Lire l'analyse : football-data-desk">Lire l'analyse</a>
+        </div>
+      </div>
+
+      <details class="full">
+        <summary>Le détail de l'analyse</summary>
+        <div class="full-inner">
+      <p class="flag-tag">Projet personnel · déc. 2026 · Ligue 1 2015-16 · données ouvertes StatsBomb · dépôt public</p>
+      <p class="lede">
+        <strong>Peut-on tirer d'une saison de données ouvertes des chiffres auxquels un recruteur peut se fier ?</strong>
+        En partie : les totaux tiennent, mais quatre classements de joueurs sur dix changent trop d'une moitié de saison à
+        l'autre. L'application les signale au lieu de les présenter comme des forces.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><div class="val">377 <span class="unit">matchs</span></div><div class="lbl">sur 380, les trois absents sont nommés</div></div>
+        <div class="metric"><div class="val">1,36 <span class="unit">million</span></div><div class="lbl">d'événements, du tir à la passe sous pression</div></div>
+        <div class="metric"><div class="val">20 <span class="unit">contrôles</span></div><div class="lbl">à chaque construction de la base</div></div>
+        <div class="metric"><div class="val">26 <span class="unit">sur 63</span></div><div class="lbl">classements jugés fragiles et marqués</div></div>
+      </div>
+
+      <figure class="shot">
+        <a href="assets/football/application_accueil.png" target="_blank" rel="noopener" title="Ouvrir la capture en taille réelle">
+          <img src="assets/football/application_accueil.png" width="2048" height="1706" loading="lazy" style="background:#fff;"
+            alt="Page d'accueil de l'application : la taille de la base, les cinq écrans et trois exemples pour commencer, un joueur, une équipe et un match">
+        </a>
+        <figcaption>La page d'accueil de l'application : cinq écrans et trois exemples pour commencer. Données : StatsBomb
+          Open Data ; résultats passés : football-data.co.uk. Cliquer pour agrandir.</figcaption>
+      </figure>
+
+      <div class="subhead">Ce que montre l'application</div>
+      <ul>
+        <li><strong>Joueurs</strong> : classements par poste, fiche individuelle, style de jeu, comparaison de deux joueurs.</li>
+        <li><strong>Équipes et matchs</strong> : carte des styles, et deux vues par match — ce qu'on savait la veille, puis
+          ce que le match a montré.</li>
+        <li><strong>Rapport de journée</strong> : classement, séries, résultats inattendus et joueurs marquants des 38 journées.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Comment je sais que c'est juste.</strong> Les buts recomptés dans les événements redonnent le score officiel
+        des 377 matchs. Si un contrôle échoue, l'ancienne base reste en place. Les classements, eux, sont mis à l'épreuve :
+        300 partages de la saison en deux moitiés au hasard, et un classement qui ne se répète pas est marqué fragile.
+      </div>
+
+      <details>
+        <summary>Probabilités de match et limites</summary>
+        <div class="inner">
+          <p><strong>Modèle de buts</strong> réglé sur les cinq saisons précédentes : log loss de 1,026 sur la saison, contre
+            1,084 pour des fréquences fixes et 1,016 pour les cotes. Il reste derrière le bookmaker, par un écart qu'une
+            seule saison ne suffit pas à prouver.</p>
+          <p><strong>Limites.</strong> La saison est ancienne : les données ouvertes imposent l'année, pas la méthode. Avec
+            une seule saison, rien ne montre qu'un rang se répéterait l'année suivante.</p>
+        </div>
+      </details>
+
+      <div class="tech-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Polars</span>
+        <span class="pill">DuckDB</span>
+        <span class="pill">Parquet</span>
+        <span class="pill">Streamlit</span>
+        <span class="pill">Altair</span>
+        <span class="pill">pytest</span>
+        <span class="pill">GitHub Actions</span>
+      </div>
+
+      <p class="code"><a href="https://github.com/AlbanHtn/football-data-desk" target="_blank" rel="noopener">Code source sur GitHub</a></p>
+        </div>
+      </details>
+      <details class="full">
+        <summary>Le détail du jeu</summary>
+        <div class="full-inner">
+      <p class="flag-tag">Projet personnel · déc. 2026 · dépôt public · jeu en ligne</p>
+      <p class="lede">
+        <strong>Existe-t-il un meilleur endroit où tirer un penalty ?</strong>
+        Une meilleure hauteur, oui&nbsp;; un meilleur côté, non. Le jeu fait vivre une séance complète, tireur puis gardien,
+        contre un adversaire qui retient les choix du joueur.
+      </p>
+
+      <div class="metrics">
+        <div class="metric"><div class="val">546 <span class="unit">tirs au but</span></div><div class="lbl">réels : Coupe du monde, Euro et Ligue des champions, de 1976 à 2016</div></div>
+        <div class="metric"><div class="val">73,1&nbsp;%</div><div class="lbl">de buts selon le modèle, contre 73,6&nbsp;% dans les vrais tirs</div></div>
+        <div class="metric"><div class="val">81&nbsp;%</div><div class="lbl">de buts en restant imprévisible, contre 76&nbsp;% en visant toujours à gauche (simulation, à hauteur d'épaule)</div></div>
+      </div>
+
+      <figure class="shot">
+        <a href="assets/football/contre_pied.png" target="_blank" rel="noopener" title="Ouvrir la figure en taille réelle">
+          <img src="assets/football/contre_pied.png" width="1560" height="914" loading="lazy"
+            alt="Trois écrans du jeu : une zone visée à hauteur d'épaule avec ses chances de but, un arrêt du joueur, puis le bilan d'une séance gagnée 4 à 3">
+        </a>
+        <figcaption>Viser, arrêter, comprendre : chaque tir est suivi de ses chances de but et de ce qu'ont donné les vrais
+          tirs. Cliquer pour agrandir.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <strong>Ce que les données apportent.</strong> Sous la barre, le gardien arrête peu, mais un tir sur trois visé dans
+        un angle manque le cadre. À hauteur d'épaule, c'est un sur dix, et c'est la hauteur qui rapporte le plus en moyenne.
+        Dans les vraies séances, la moitié des tirs partent pourtant au ras du sol.
+      </div>
+
+      <div class="callout">
+        <strong>Où ça casse.</strong> La dispersion des tirs a été mesurée sur 16 joueurs amateurs&nbsp;: si les
+        professionnels sont plus précis, viser haut vaut mieux que ne le dit le jeu. L'effet du plongeon n'est connu que par
+        côté, pas par hauteur. L'adversaire qui apprend est inventé.
+      </div>
+
+      <div class="tech-pills">
+        <span class="pill">JavaScript</span>
+        <span class="pill">SVG</span>
+        <span class="pill">node:test</span>
+        <span class="pill">GitHub Actions</span>
+      </div>
+
+      <p class="code"><a href="https://github.com/AlbanHtn/penalty-game" target="_blank" rel="noopener">Code source sur GitHub</a></p>
+        </div>
+      </details>
+    </article>
   </section>
 
   <section id="experience">
@@ -446,201 +683,8 @@
     </div>
   </section>
 
-  <section id="projects">
-    <h2>Projets sport</h2>
-    <p class="section-sub">Quatre projets personnels et deux études de cas menées pendant mon cursus — de la donnée brute au résultat, avec le raisonnement méthodologique à chaque étape.</p>
-
-    <!-- ============ PLATEFORME LIGUE 1 ============ -->
-    <div class="card">
-      <div class="project-header">
-        <h3>football-data-desk — une base Ligue 1 contrôlée pour le recrutement</h3>
-        <div class="tags">
-          <span class="tag">Data App</span>
-          <span class="tag">Recrutement</span>
-          <span class="tag">Data Quality</span>
-        </div>
-      </div>
-      <p class="flag-tag">Projet personnel · déc. 2026 · Ligue 1 2015-16 · données ouvertes StatsBomb · dépôt public</p>
-      <p class="lede">
-        <strong>Peut-on tirer d'une saison de données ouvertes des chiffres auxquels un recruteur peut se fier ?</strong>
-        En partie : les totaux tiennent, mais quatre classements de joueurs sur dix changent trop d'une moitié de saison à
-        l'autre. L'application les signale au lieu de les présenter comme des forces.
-      </p>
-
-      <div class="metrics">
-        <div class="metric"><div class="val">377 <span class="unit">matchs</span></div><div class="lbl">sur 380, les trois absents sont nommés</div></div>
-        <div class="metric"><div class="val">1,36 <span class="unit">million</span></div><div class="lbl">d'événements, du tir à la passe sous pression</div></div>
-        <div class="metric"><div class="val">20 <span class="unit">contrôles</span></div><div class="lbl">à chaque construction de la base</div></div>
-        <div class="metric"><div class="val">26 <span class="unit">sur 63</span></div><div class="lbl">classements jugés fragiles et marqués</div></div>
-      </div>
-
-      <figure class="shot">
-        <a href="assets/football/application_accueil.png" target="_blank" rel="noopener" title="Ouvrir la capture en taille réelle">
-          <img src="assets/football/application_accueil.png" width="2048" height="1706" loading="lazy" style="background:#fff;"
-            alt="Page d'accueil de l'application : la taille de la base, les cinq écrans et trois exemples pour commencer, un joueur, une équipe et un match">
-        </a>
-        <figcaption>La page d'accueil de l'application : cinq écrans et trois exemples pour commencer. Données : StatsBomb
-          Open Data ; résultats passés : football-data.co.uk. Cliquer pour agrandir.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <a href="assets/football/fiche_boufal.png" target="_blank" rel="noopener" title="Ouvrir la figure en taille réelle">
-          <img src="assets/football/fiche_boufal.png" width="1726" height="1134" loading="lazy" style="background:#fff;"
-            alt="Sofiane Boufal comparé aux milieux offensifs et ailiers de Ligue 1 2015-16 sur douze indicateurs : premier sur 71 en dribbles réussis, 65e pour les pertes">
-        </a>
-        <figcaption>Sofiane Boufal face aux joueurs de son poste : premier en dribbles réussis, mais 65e sur 71 pour les
-          pertes. Les points creux sont les classements fragiles. Données : StatsBomb Open Data. Cliquer pour agrandir.</figcaption>
-      </figure>
-
-      <div class="subhead">Ce que montre l'application</div>
-      <ul>
-        <li><strong>Joueurs</strong> : classements par poste, fiche individuelle, style de jeu, comparaison de deux joueurs.</li>
-        <li><strong>Équipes et matchs</strong> : carte des styles, et deux vues par match — ce qu'on savait la veille, puis
-          ce que le match a montré.</li>
-        <li><strong>Rapport de journée</strong> : classement, séries, résultats inattendus et joueurs marquants des 38 journées.</li>
-      </ul>
-
-      <div class="callout">
-        <strong>Comment je sais que c'est juste.</strong> Les buts recomptés dans les événements redonnent le score officiel
-        des 377 matchs. Si un contrôle échoue, l'ancienne base reste en place. Les classements, eux, sont mis à l'épreuve :
-        300 partages de la saison en deux moitiés au hasard, et un classement qui ne se répète pas est marqué fragile.
-      </div>
-
-      <details>
-        <summary>Probabilités de match et limites</summary>
-        <div class="inner">
-          <p><strong>Modèle de buts</strong> réglé sur les cinq saisons précédentes : log loss de 1,026 sur la saison, contre
-            1,084 pour des fréquences fixes et 1,016 pour les cotes. Il reste derrière le bookmaker, par un écart qu'une
-            seule saison ne suffit pas à prouver.</p>
-          <p><strong>Limites.</strong> La saison est ancienne : les données ouvertes imposent l'année, pas la méthode. Avec
-            une seule saison, rien ne montre qu'un rang se répéterait l'année suivante.</p>
-        </div>
-      </details>
-
-      <div class="tech-pills">
-        <span class="pill">Python</span>
-        <span class="pill">Polars</span>
-        <span class="pill">DuckDB</span>
-        <span class="pill">Parquet</span>
-        <span class="pill">Streamlit</span>
-        <span class="pill">Altair</span>
-        <span class="pill">pytest</span>
-        <span class="pill">GitHub Actions</span>
-      </div>
-
-      <div class="links" style="margin-top:22px;">
-        <a class="btn primary" href="https://github.com/AlbanHtn/football-data-desk" target="_blank" rel="noopener">Code source & méthode →</a>
-      </div>
-    </div>
-
-    <!-- ============ CYCLISME ============ -->
-    <div class="card">
-      <div class="project-header">
-        <h3>Le Dernier Kilomètre — prévoir une étape cycliste selon le terrain</h3>
-        <div class="tags">
-          <span class="tag">Cyclisme</span>
-          <span class="tag">Probabilités</span>
-          <span class="tag">Data App</span>
-        </div>
-      </div>
-      <p class="flag-tag">Projet personnel · déc. 2026 · dépôt public · application en ligne</p>
-      <p class="lede">
-        <strong>Avant le départ d'une étape, quelles sont les chances de chaque coureur, compte tenu du terrain ?</strong>
-        Un modèle de Plackett-Luce donne à chaque coureur un niveau par type de terrain. Un jeu permet de l'essayer&nbsp;:
-        choisir un coureur, vivre un final simulé, puis le comparer à la vraie course.
-      </p>
-
-      <div class="metrics">
-        <div class="metric"><div class="val">366 <span class="unit">étapes</span></div><div class="lbl">à jouer : Tour, Giro et Vuelta, 2013 à 2020</div></div>
-        <div class="metric"><div class="val">184 <span class="unit">étapes</span></div><div class="lbl">de test, saison 2021, évaluée une seule fois</div></div>
-        <div class="metric"><div class="val">3,0&nbsp;%</div><div class="lbl">de chances données au futur vainqueur, contre 2,1&nbsp;% avec le classement aux points (moyennes géométriques)</div></div>
-      </div>
-
-      <div class="callout">
-        <strong>Ce que le modèle apporte.</strong> Il prévoit mieux les étapes que les points marqués sur 12 mois :
-        la log loss du vainqueur passe de 3,88 à 3,50 (écart de −0,38, intervalle à 95&nbsp;% de −0,55 à −0,20).
-        L'essentiel du gain est déjà dans un modèle plus simple, un Elo par terrain.
-      </div>
-
-      <div class="callout">
-        <strong>Où ça casse.</strong> Pas de gain sur les étapes vallonnées. Les favoris sont surestimés : quand le modèle
-        leur donne au moins 70&nbsp;% de chances de finir dans les dix premiers, 81&nbsp;% en moyenne, ils y arrivent dans
-        74&nbsp;% des cas. Une seule saison de test, et les courses d'un jour ne sont pas évaluées.
-      </div>
-
-      <div class="tech-pills">
-        <span class="pill">Python</span>
-        <span class="pill">Polars</span>
-        <span class="pill">Streamlit</span>
-        <span class="pill">JavaScript</span>
-        <span class="pill">pytest</span>
-        <span class="pill">GitHub Actions</span>
-      </div>
-
-      <div class="links" style="margin-top:22px;">
-        <a class="btn primary" href="https://cycling-terrain-ratings.streamlit.app/" target="_blank" rel="noopener">Jouer</a>
-        <a class="btn" href="https://cycling-terrain-ratings.streamlit.app/course" target="_blank" rel="noopener">Voir l'analyse</a>
-        <a class="btn" href="https://github.com/AlbanHtn/cycling-terrain-ratings" target="_blank" rel="noopener">Code source</a>
-      </div>
-    </div>
-
-    <!-- ============ CONTRE-PIED ============ -->
-    <div class="card">
-      <div class="project-header">
-        <h3>Contre-pied — tirer et arrêter des penaltys à partir de vrais tirs au but</h3>
-        <div class="tags">
-          <span class="tag">Football</span>
-          <span class="tag">Probabilités</span>
-          <span class="tag">Jeu</span>
-        </div>
-      </div>
-      <p class="flag-tag">Projet personnel · déc. 2026 · dépôt public · jeu en ligne</p>
-      <p class="lede">
-        <strong>Existe-t-il un meilleur endroit où tirer un penalty ?</strong>
-        Une meilleure hauteur, oui&nbsp;; un meilleur côté, non. Le jeu fait vivre une séance complète, tireur puis gardien,
-        contre un adversaire qui retient les choix du joueur.
-      </p>
-
-      <div class="metrics">
-        <div class="metric"><div class="val">546 <span class="unit">tirs au but</span></div><div class="lbl">réels : Coupe du monde, Euro et Ligue des champions, de 1976 à 2016</div></div>
-        <div class="metric"><div class="val">73,1&nbsp;%</div><div class="lbl">de buts selon le modèle, contre 73,6&nbsp;% dans les vrais tirs</div></div>
-        <div class="metric"><div class="val">81&nbsp;%</div><div class="lbl">de buts en restant imprévisible, contre 76&nbsp;% en visant toujours à gauche (simulation, à hauteur d'épaule)</div></div>
-      </div>
-
-      <figure class="shot">
-        <a href="assets/football/contre_pied.png" target="_blank" rel="noopener" title="Ouvrir la figure en taille réelle">
-          <img src="assets/football/contre_pied.png" width="1560" height="914" loading="lazy"
-            alt="Trois écrans du jeu : une zone visée à hauteur d'épaule avec ses chances de but, un arrêt du joueur, puis le bilan d'une séance gagnée 4 à 3">
-        </a>
-        <figcaption>Viser, arrêter, comprendre : chaque tir est suivi de ses chances de but et de ce qu'ont donné les vrais
-          tirs. Cliquer pour agrandir.</figcaption>
-      </figure>
-
-      <div class="callout">
-        <strong>Ce que les données apportent.</strong> Sous la barre, le gardien arrête peu, mais un tir sur trois visé dans
-        un angle manque le cadre. À hauteur d'épaule, c'est un sur dix, et c'est la hauteur qui rapporte le plus en moyenne.
-        Dans les vraies séances, la moitié des tirs partent pourtant au ras du sol.
-      </div>
-
-      <div class="callout">
-        <strong>Où ça casse.</strong> La dispersion des tirs a été mesurée sur 16 joueurs amateurs&nbsp;: si les
-        professionnels sont plus précis, viser haut vaut mieux que ne le dit le jeu. L'effet du plongeon n'est connu que par
-        côté, pas par hauteur. L'adversaire qui apprend est inventé.
-      </div>
-
-      <div class="tech-pills">
-        <span class="pill">JavaScript</span>
-        <span class="pill">SVG</span>
-        <span class="pill">node:test</span>
-        <span class="pill">GitHub Actions</span>
-      </div>
-
-      <div class="links" style="margin-top:22px;">
-        <a class="btn primary" href="https://albanhtn.github.io/penalty-game/" target="_blank" rel="noopener">Jouer</a>
-        <a class="btn" href="https://albanhtn.github.io/penalty-game/chiffres.html" target="_blank" rel="noopener">Voir l'analyse</a>
-        <a class="btn" href="https://github.com/AlbanHtn/penalty-game" target="_blank" rel="noopener">Code source</a>
-      </div>
-    </div>
+  <section id="autres">
+    <h2>Autres projets</h2>
 
     <!-- ============ PRÉDICTION DE RÉSULTATS ============ -->
     <div class="card">
@@ -870,10 +914,7 @@
 
       <p class="note">Dépôt de travail privé.</p>
     </div>
-  </section>
-
-  <section id="autres">
-    <h2>Projets de cours</h2>
+    <h3 class="group">Projets de cours</h3>
     <p class="section-sub">
       Des travaux de groupe menés pendant ma formation, sur des domaines volontairement variés — vision par ordinateur,
       apprentissage par renforcement, BI, bases de données.
@@ -1032,5 +1073,26 @@
   <div class="wrap">© 2026 Alban Haton — HTML et CSS, hébergé sur GitHub Pages.</div>
 </footer>
 
+<script>
+  // Les aperçus se lancent à l'écran, sauf si le visiteur a réduit les animations ou les a mis en pause.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const watched = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) target.pause();
+    else if (!calm.matches && !target.stopped) target.play().catch(() => {});
+  }), { threshold: 0.4 });
+  for (const video of document.querySelectorAll('.clip video')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const label = () => { button.textContent = video.paused ? "Voir l'aperçu" : 'Pause'; };
+    button.onclick = () => {
+      video.stopped = !video.paused;
+      if (video.paused) video.play().catch(() => {}); else video.pause();
+    };
+    video.onplay = video.onpause = label;
+    label();
+    video.after(button);
+    watched.observe(video);
+  }
+</script>
 </body>
 </html>
