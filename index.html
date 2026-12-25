@@ -182,18 +182,6 @@
     .arch-arrow { justify-self: center; transform: rotate(90deg); line-height: 1; }
   }
 
-  /* Projets en cours */
-  .status { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-    white-space: nowrap; border: 1px solid; }
-  .status.live { color: #1a7f4b; background: #e6f6ec; border-color: #b6e3c6; }
-  @media (prefers-color-scheme: dark) {
-    .status.live { color: #5fd38d; background: #0f2a1c; border-color: #1d4d33; }
-  }
-  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 18px 0 6px; }
-  .flow span { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
-    font-size: 0.8rem; color: var(--text); }
-  .flow span.end { border-color: var(--accent); background: var(--accent-soft); }
-  .flow i { font-style: normal; color: var(--accent); font-weight: 700; }
   .shot { margin: 18px 0 6px; }
   .shot img { background: #131311; }
 
@@ -219,7 +207,13 @@
   .full-inner { padding-bottom: 6px; }
   .full .code { margin: 14px 0 0; }
   .full .metric, .full figure, .full details { background: var(--card); }
-  .group { margin: 36px 0 8px; font-size: 1.2rem; }
+  .rows { margin-top: 24px; }
+  .rows article { padding: 22px 0; border-top: 1px solid var(--border); }
+  .rows article:first-child { padding-top: 0; border-top: 0; }
+  .rows article:last-child { padding-bottom: 0; }
+  .rows h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .rows article > p { font-size: 0.94rem; margin: 0 0 8px; }
+  .rows .credit { font-size: 0.84rem; color: var(--text-dim); }
   @media (max-width: 640px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 
   /* À propos et contact */
@@ -543,6 +537,9 @@
         <div class="metric"><div class="val">2 <span class="unit">prestataires</span></div><div class="lbl">audités face aux flux de production</div></div>
       </div>
 
+      <details class="full">
+        <summary>Le détail du travail à la LFP</summary>
+        <div class="full-inner">
       <div class="arch" role="img" aria-label="Architecture de la plateforme : sources Opta et Genius Sports, traitement en Python et Pandas, plateforme Streamlit, destinataires rédaction, antenne, magazine et diffuseurs internationaux">
         <div class="arch-step">
           <span class="arch-k">Sources</span>
@@ -619,6 +616,8 @@
         <span class="pill">Streamlit</span>
         <span class="pill">API REST</span>
       </div>
+        </div>
+      </details>
 
       <p class="note">Outils et données propriété de la LFP : ni capture, ni extrait de rapport, ni donnée ne sont publiés ici.</p>
     </div>
@@ -647,6 +646,9 @@
         <div class="metric"><div class="val">3<sup>e</sup> <span class="unit">auteur</span></div><div class="lbl">sur 7, contribution «&nbsp;Software&nbsp;»</div></div>
       </div>
 
+      <details class="full">
+        <summary>Le détail de l'étude</summary>
+        <div class="full-inner">
       <div class="callout">
         <strong>Deux niveaux de représentation du signal.</strong> Plus de 100 descripteurs interprétables, extraits avec
         les packages R <code>GGIR</code> et <code>nParACT</code>, sont complétés par des <strong>embeddings SimCLR utilisés
@@ -674,6 +676,8 @@
         <span class="pill">SHAP</span>
         <span class="pill">scikit-learn</span>
       </div>
+        </div>
+      </details>
 
       <div class="links" style="margin-top:16px;">
         <a class="btn" href="https://doi.org/10.3389/fdgth.2026.1876052" target="_blank" rel="noopener">Lire l'article (Frontiers in Digital Health, 2026) →</a>
@@ -686,16 +690,14 @@
   <section id="autres">
     <h2>Autres projets</h2>
 
-    <!-- ============ PRÉDICTION DE RÉSULTATS ============ -->
-    <div class="card">
-      <div class="project-header">
-        <h3>Prédiction de résultats et efficience du marché des paris</h3>
-        <div class="tags">
-          <span class="tag">ML</span>
-          <span class="tag">Quant / Betting</span>
-          <span class="tag">MLOps</span>
-        </div>
-      </div>
+    <div class="card rows">
+    <article>
+      <h3>Prédiction de résultats en football</h3>
+      <p>Projet de 5<sup>e</sup> année, en binôme. Sans les cotes, 52,5&nbsp;% de résultats justes sur 26&#8239;785 matchs,
+        contre 53,6&nbsp;% pour le favori des bookmakers. <a href="https://github.com/AlbanHtn/football-match-prediction" target="_blank" rel="noopener">Code source</a></p>
+      <details class="full">
+        <summary>Le détail du projet</summary>
+        <div class="full-inner">
       <p class="flag-tag">Projet 5A · sept. 2025 – janv. 2026 · binôme avec Simon Guillet · dépôt public</p>
       <p class="lede">
         <strong>Les données sportives publiques (Elo, forme, statistiques) suffisent-elles à prédire un match
@@ -796,22 +798,17 @@
         <span class="pill">pytest</span>
         <span class="pill">GitHub Actions</span>
       </div>
-
-      <div class="links" style="margin-top:22px;">
-        <a class="btn primary" href="https://github.com/AlbanHtn/football-match-prediction" target="_blank" rel="noopener">Code source & README détaillé →</a>
-      </div>
-    </div>
-
-    <!-- ============ CLERMONT FOOT ============ -->
-    <div class="card">
-      <div class="project-header">
-        <h3>Profilage de joueurs par style de jeu — Clermont Foot 63</h3>
-        <div class="tags">
-          <span class="tag">Clustering</span>
-          <span class="tag">Data App</span>
-          <span class="tag">Recrutement</span>
         </div>
-      </div>
+      </details>
+    </article>
+
+    <article>
+      <h3>Profilage de joueurs avec le Clermont Foot 63</h3>
+      <p>Projet de 4<sup>e</sup> année, en binôme. Les attaquants de Ligue 1 2023-24 regroupés en trois styles de jeu, pour les
+        recruteurs. Code non publié : données StatsBomb sous licence.</p>
+      <details class="full">
+        <summary>Le détail du projet</summary>
+        <div class="full-inner">
       <p class="flag-tag">Projet 4A · oct. 2024 – fév. 2025 · binôme · partenariat Clermont Foot 63 · données StatsBomb</p>
       <p>
         Traduire des statistiques brutes StatsBomb (Ligue 1, 2023-24) en <strong>styles de jeu interprétables</strong>
@@ -855,71 +852,25 @@
         <span class="pill">Streamlit</span>
         <span class="pill">Plotly</span>
       </div>
-
-      <p class="note">Dépôt privé (données StatsBomb sous licence) — code non publié, approche détaillée ici.</p>
-    </div>
-
-    <!-- ============ DxD ============ -->
-    <div class="card">
-      <div class="project-header">
-        <h3>DxD — value sur le marché des double-doubles en NBA</h3>
-        <div class="tags">
-          <span class="status live">En cours</span>
-          <span class="tag">Basket</span>
-          <span class="tag">Probabilités</span>
-        </div>
-      </div>
-      <p class="flag-tag">Projet personnel · NBA, avec la WNBA comme terrain de test</p>
-      <p class="lede">
-        Estimer la probabilité qu'un joueur réalise un <strong>double-double</strong> — au moins 10 unités dans deux
-        catégories statistiques sur un même match — et la comparer aux cotes du marché. La WNBA sert de terrain de test.
-      </p>
-
-      <div class="flow" role="img" aria-label="Chaîne causale du modèle : disponibilité, minutes, possessions, taux de production, statistiques, probabilité de double-double, comparaison aux cotes du marché">
-        <span>Disponibilité</span><i aria-hidden="true">→</i>
-        <span>Minutes</span><i aria-hidden="true">→</i>
-        <span>Possessions</span><i aria-hidden="true">→</i>
-        <span>Taux de production</span><i aria-hidden="true">→</i>
-        <span>Statistiques</span><i aria-hidden="true">→</i>
-        <span>P(double-double)</span><i aria-hidden="true">→</i>
-        <span class="end">Comparaison aux cotes du marché</span>
-      </div>
-      <p class="arch-caption">Chaîne causale du modèle : chaque étape conditionne la suivante.</p>
-
-      <div class="callout">
-        <strong>Un protocole pré-enregistré.</strong> Avant le premier pari, tout est figé : le segment de joueurs, la règle
-        de cote minimale, la mise fixe et le moment de la décision, prise à 200 paris. Une page HTML générée depuis
-        la base accompagne le suivi : repérage des joueurs, liste du soir, bilan.
-      </div>
-
-      <div class="callout">
-        <strong>À ce jour, aucun avantage démontré.</strong> Sur les 16 premières soirées suivies en 2026-27 (1 422 lignes
-        joueur-match), le modèle surestime les double-doubles de 1,8 point en moyenne et ne se distingue pas des cotes.
-        40 paris papier sur les 200 prévus : 7 réussis pour 12,8 attendus.
-      </div>
-
-      <details>
-        <summary>Côté ingénierie</summary>
-        <div class="inner">
-          <p>Une seule base de code pour la NBA et la WNBA, la ligue se choisissant par configuration ; une base DuckDB ;
-            plus de 20 contrôles automatiques exécutables sans réseau ; une sauvegarde vérifiée de la base et des cotes
-            à chaque soirée.</p>
         </div>
       </details>
+    </article>
 
-      <div class="tech-pills">
-        <span class="pill">Python</span>
-        <span class="pill">DuckDB</span>
-      </div>
+    <article>
+      <h3>Prévoir les double-doubles en NBA</h3>
+      <p>Projet personnel, en cours. Le modèle enchaîne disponibilité, minutes, possessions et statistiques pour donner à chaque
+        joueur ses chances d'atteindre 10 unités dans deux catégories du même match.</p>
+      <p><strong>Résultat :</strong> sur 1&#8239;422 lignes joueur-match de 2026-27, 14,9&nbsp;% prévus en moyenne et 13,1&nbsp;%
+        observés. <strong>Limite :</strong> le modèle surestime.</p>
+      <p class="credit">Statistiques : NBA.com</p>
+    </article>
 
-      <p class="note">Dépôt de travail privé.</p>
-    </div>
-    <h3 class="group">Projets de cours</h3>
-    <p class="section-sub">
-      Des travaux de groupe menés pendant ma formation, sur des domaines volontairement variés — vision par ordinateur,
-      apprentissage par renforcement, BI, bases de données.
-    </p>
-
+    <article>
+      <h3>Projets de cours</h3>
+      <p>Cinq travaux en binôme ou en groupe : vision par ordinateur, apprentissage par renforcement, tableau de bord et base de données.</p>
+      <details class="full">
+        <summary>Voir les cinq projets</summary>
+        <div class="full-inner">
     <div class="mini-grid">
 
       <div class="mini-card">
@@ -990,6 +941,10 @@
         <p class="mini-note">Binôme · bases de données &amp; POO</p>
       </div>
 
+    </div>
+        </div>
+      </details>
+    </article>
     </div>
   </section>
 
