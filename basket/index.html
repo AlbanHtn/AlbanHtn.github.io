@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="Explorez trois possessions de Liga ACB, image par image, de l’arrivée en zone avant au lâcher du tir.">
+  <link rel="icon" href="data:,">
+  <title>Anatomie d’une possession · Liga ACB</title>
+  <link rel="stylesheet" href="css/replay.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#play">Aller à la lecture</a>
+<main>
+  <header>
+    <div class="mast">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="16" cy="16" r="14"/>
+          <g transform="rotate(-32 16 16)"><path d="M2 16H30 M16 2V30 M6 6Q16 16 6 26 M26 6Q16 16 26 26"/></g>
+        </svg>
+        <span>Liga ACB</span><span class="season">2025–2026</span>
+      </div>
+      <button id="method" aria-haspopup="dialog">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>
+        Méthodologie
+      </button>
+    </div>
+    <h1>Anatomie d’une <em>possession</em></h1>
+    <p class="lead">Explorez trois possessions de Liga ACB et observez comment les déplacements façonnent l’espace de jeu.</p>
+    <nav id="cases" aria-label="Choisir une possession"></nav>
+  </header>
+  <div id="feedback">
+    <p id="message" role="status">Chargement du match…</p>
+    <button id="retry" hidden>Réessayer</button>
+    <noscript>Activez JavaScript pour lire les séquences.</noscript>
+  </div>
+  <section id="replay" aria-label="Analyse de la possession" hidden>
+    <div class="left">
+      <div class="score">
+        <strong id="teams"></strong><span id="clock"></span>
+      </div>
+      <div class="floor">
+        <canvas id="court" role="img" aria-label="Demi-terrain. L’attaque va vers la droite. Le tireur est entouré d’un double cercle." aria-describedby="legend"></canvas>
+      </div>
+      <div class="legend" id="legend"><span>Attaque</span><span>Défense</span><span id="shooter"></span><span id="ball"></span></div>
+      <p id="missing" hidden></p>
+      <div class="controls">
+        <div class="track">
+          <div id="marks" aria-hidden="true"></div>
+          <input id="seek" type="range" min="0" step="1" value="0" aria-label="Position dans la séquence" aria-describedby="scope">
+        </div>
+        <div class="transport">
+          <button id="play">Lecture</button>
+          <button id="reset" title="Recommencer" aria-label="Recommencer">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.3 8.3 0 1 1 1.4 7M4 4v6h6"/></svg>
+          </button>
+          <span id="time"></span>
+          <span id="state"></span>
+          <select id="speed" aria-label="Vitesse de lecture"><option value="1">1 ×</option><option value="0.5">0,5 ×</option></select>
+        </div>
+      </div>
+      <div class="scope"><span id="scope">De l’entrée en zone avant au lâcher</span><span id="frame"></span></div>
+    </div>
+    <div class="right">
+      <div class="intro">
+        <div class="kicker" id="caseLabel"></div>
+        <h2 id="title"></h2>
+        <p id="summary"></p>
+      </div>
+      <section class="metric area">
+        <div class="row"><h3>Aire offensive</h3>
+          <label><input id="area" type="checkbox" checked aria-label="Afficher l’enveloppe offensive sur le terrain"> Tracé</label></div>
+        <div class="value" id="areaValue"></div>
+        <svg class="graph" id="areaChart" role="img" aria-label="Aire offensive en mètres carrés selon le temps. Pour naviguer au clavier, utilisez le curseur de lecture."></svg>
+        <p>Surface du polygone qui enveloppe les cinq attaquants.</p>
+      </section>
+      <section class="metric distance">
+        <div class="row"><h3>Séparation du tireur</h3>
+          <label><input id="distance" type="checkbox" checked aria-label="Afficher la distance au défenseur sur le terrain"> Tracé</label></div>
+        <div class="value" id="distanceValue"></div>
+        <svg class="graph" id="distanceChart" role="img" aria-label="Distance au défenseur le plus proche en mètres selon le temps. Pour naviguer au clavier, utilisez le curseur de lecture."></svg>
+        <p id="nearest"></p>
+      </section>
+    </div>
+    <section class="moments">
+      <div class="row"><h2>Moments clés</h2><p>Choisissez un repère pour arrêter la lecture à cet instant.</p></div>
+      <div id="events"></div>
+      <p id="note"></p>
+    </section>
+    <div class="details">
+      <section><h2>Lire la séquence</h2><p id="reading"></p><p id="shotContext"></p></section>
+      <section><h2>Qualité des positions</h2><p id="coverage"></p>
+        <p>Les pointillés signalent une estimation. <span id="ballCoverage"></span></p>
+        <label for="player">Détail par joueur</label>
+        <select id="player"></select>
+        <p id="position"></p>
+      </section>
+    </div>
+  </section>
+  <footer>
+    <span>Données <a href="https://github.com/SkillCorner/opendata-basketball/tree/4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66">SkillCorner</a> · 25 images/s · <a href="data/DATA_LICENSE" download="SkillCorner-LICENSE.txt">Licence MIT</a></span>
+    <span>Trois études de cas tirées du match du 8 février 2026</span>
+  </footer>
+</main>
+<dialog id="methodology" aria-labelledby="methodTitle">
+  <form method="dialog"><h2 id="methodTitle">Méthodologie</h2><button aria-label="Fermer la méthodologie" autofocus>Fermer ×</button></form>
+  <div class="prose" tabindex="0" role="region" aria-label="Lire la méthodologie">
+    <h3>Quelle partie du jeu regarde-t-on ?</h3>
+    <p>Chaque extrait commence au premier contrôle du ballon en zone avant et s’arrête au lâcher. Le résultat du tir vient de la feuille d’événements SkillCorner. La trajectoire après le lâcher n’est pas simulée.</p>
+    <p>Le terrain est orienté vers le panier de droite. Le temps écoulé part de zéro. Les horloges de match et de tir indiquent le temps restant. Une image dure 40 millisecondes.</p>
+    <h3>Deux mesures, deux questions</h3>
+    <p><b>Aire offensive.</b> Quelle surface couvre le plus petit polygone convexe contenant les cinq attaquants ? Son aire, en m², décrit leur étalement. Elle ne mesure ni le contrôle du terrain ni la qualité du placement.</p>
+    <p><b>Séparation du tireur.</b> À chaque instant, on mesure la distance au sol entre le futur tireur, identifié après coup, et le plus proche des cinq défenseurs. Ce défenseur peut changer. La distance ne tient compte ni des bras ni de l’orientation du corps.</p>
+    <h3>Comment lire les estimations ?</h3>
+    <p>Une mesure est dite détectée si toutes les positions nécessaires sont détectées. Dès que SkillCorner extrapole l’une d’elles, la mesure est estimée. Si une position manque, la courbe s’interrompt et le tracé correspondant disparaît. Les deux mesures sont évaluées séparément, sans lissage ni interpolation.</p>
+    <p>Dans les trois extraits d’origine, les 914 positions du ballon sont extrapolées. Le ballon n’entre dans aucune des deux mesures. La détection des joueurs ne garantit pas une position exacte.</p>
+    <h3>Pourquoi ces trois tirs ?</h3>
+    <p>Sur 195 séquences du match entre Dreamland Gran Canaria et Bitci Baskonia, 37 ont satisfait les critères de sélection. Nous avons retenu trois tirs en suspension, hors transition et sans faute au tir, dont toutes les positions tiennent sur un demi-terrain.</p>
+    <p>Ces exemples choisis ne sont pas représentatifs de la ligue. La proximité d’un défenseur ne suffit pas à expliquer la réussite ou l’échec du tir. Les courbes gardent les mêmes échelles verticales pour les trois cas.</p>
+    <h3>Commandes et sources</h3>
+    <p>Cliquez sur une courbe ou un repère pour atteindre une image. Au clavier, utilisez Tab pour accéder aux commandes, puis les flèches sur le curseur pour avancer ou reculer d’une image. Les cases « Tracé » agissent uniquement sur le terrain.</p>
+    <p>© 2026 SkillCorner · <a href="https://github.com/SkillCorner/opendata-basketball/tree/4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66">Données sources</a> · <a href="data/DATA_LICENSE" download="SkillCorner-LICENSE.txt">Licence MIT</a></p>
+  </div>
+</dialog>
+</body>
+</html>
