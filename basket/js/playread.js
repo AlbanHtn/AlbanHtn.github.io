@@ -129,9 +129,9 @@ function challenge(manifest, doc) {
       '<details><summary>Pourquoi je ne note pas ta décision</summary>' +
       '<p>On voit ce qui a été joué, pas ce qui se serait passé avec un autre choix.</p>' +
       '<p>Sur 0,4 s, projeter le déplacement d’un défenseur est plus précis que le supposer immobile, mais aucune des 407 passes étudiées n’arrive aussi vite depuis la prise de balle et plus de la moitié mettent plus de 2 secondes.</p>' +
-      '<p>Sur 223 tirs de trois matchs, ajouter la distance du défenseur n’améliore pas les prévisions moyennes de notre modèle, une limite qui vaut pour ce modèle et ces matchs seulement.</p></details>' +
+      '<p>Mes essais portent sur trois matchs : c’est trop peu pour dire ce que change la distance du défenseur.</p></details>' +
       '<b>' + (shot.made ? 'Tir réussi' : 'Tir manqué') + (shot.isThree ? ' à trois points.' : '.') + '</b>',
-      [['Rejouer', intro]]);
+      [['Rejouer', intro], ['Voir l’analyse', () => { location.href = './'; }]]);
   }
   intro();
 }
